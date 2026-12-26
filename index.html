@@ -6,7 +6,7 @@
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
 body{background:var(--bg);color:var(--fg);font:15px/1.3 "Segoe UI",system-ui,sans-serif}
 #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+canvas{display:block;flex:none;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 .bar{position:fixed;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px;background:var(--panel);border-radius:10px;max-width:calc(100vw - 16px);transition:opacity .2s}
 #top{top:12px}#bot{bottom:12px}
 button,select{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:7px;padding:8px 13px;min-height:38px;cursor:pointer}
@@ -86,8 +86,8 @@ async function load(i){if(M[i])return M[i];const d=DATA[i];
 let cur=0,yaw=.72,pitch=.62,zoom=1,px=0,py=0,spin=true,rec=null,last=0;
 const TURN=14,BG=[[.77,.77,.775],[1,1,1],[.02,.02,.022]],FM={v:[1080,1920],s:[1440,1440],h:[1920,1080]};
 const FOV=26*Math.PI/180;
-function size(){let w,h;if(rec){[w,h]=rec.wh;const k=Math.min(innerWidth/w,innerHeight/h);cv.style.width=w*k+'px';cv.style.height=h*k+'px'}
- else{const r=Math.min(2,Math.max(1.5,devicePixelRatio||1));w=Math.round(innerWidth*r);h=Math.round(innerHeight*r);cv.style.width='100vw';cv.style.height='100vh'}
+function size(){let w,h;const W=$('stage').clientWidth,H=$('stage').clientHeight;if(rec){[w,h]=rec.wh;const k=Math.min(W/w,H/h);cv.style.width=w*k+'px';cv.style.height=h*k+'px'}
+ else{const r=Math.min(2,Math.max(1.5,devicePixelRatio||1));w=Math.round(W*r);h=Math.round(H*r);cv.style.width=W+'px';cv.style.height=H+'px'}
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}}
 function draw(){size();const m=M[cur],w=cv.width,h=cv.height,b=BG[+$('bg').value];gl.viewport(0,0,w,h);gl.clearColor(b[0],b[1],b[2],1);gl.clear(16640);if(!m)return;
  const as=w/h,f=1/Math.tan(FOV/2),fx=as<1?f:f/as,fy=as<1?f*as:f,n=5,F=600;
